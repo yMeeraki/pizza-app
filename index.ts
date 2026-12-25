@@ -52,7 +52,7 @@ function completeOrder(orderId: number) {
 
 function getPizzaDetail(identifier: string | number) {
   if (typeof identifier === "string") {
-    const pizza = menu.find((pizza) => pizza.name === identifier);
+    const pizza = menu.find((pizza) => pizza.name.toLowerCase() === identifier.toLowerCase());
     return pizza;
   } else {
     return menu.find((pizza) => pizza.id === identifier);
