@@ -1,3 +1,5 @@
+type Pizza = { name: string; price: number };
+
 const menu = [
   { name: "Margherita", price: 8 },
   { name: "Pepperoni", price: 10 },
@@ -9,7 +11,7 @@ let cashInRegister = 100;
 let nextOrderId = 1;
 const orderQueue = [];
 
-function addNewPizza(pizzaObj: { name: string; price: number }) {
+function addNewPizza(pizzaObj: Pizza) {
   menu.push(pizzaObj);
 }
 
