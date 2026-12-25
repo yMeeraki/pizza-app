@@ -1,5 +1,5 @@
 let cashInRegister = 100;
-let pizzaOrderId = 0;
+let pizzaOrderId = 1;
 
 const menu = [
   { name: "Margherita", price: 8 },
@@ -14,11 +14,10 @@ function addNewPizza(pizzaObj) {
 }
 
 function placeOrder(pizzaName) {
-  pizzaOrderId += 1;
   const selectedPizza = menu.find((pizzaObj) => pizzaObj.name === pizzaName);
   cashInRegister += selectedPizza.price;
   const newOrder = {
-    orderId: pizzaOrderId,
+    orderId: pizzaOrderId++,
     pizza: selectedPizza,
     status: "ordered",
   };
