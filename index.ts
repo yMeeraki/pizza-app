@@ -52,10 +52,14 @@ function completeOrder(orderId: number) {
 
 function getPizzaDetail(identifier: string | number) {
   if (typeof identifier === "string") {
-    const pizza = menu.find((pizza) => pizza.name.toLowerCase() === identifier.toLowerCase());
+    const pizza = menu.find(
+      (pizza) => pizza.name.toLowerCase() === identifier.toLowerCase(),
+    );
     return pizza;
-  } else {
+  } else if (typeof identifier === "number") {
     return menu.find((pizza) => pizza.id === identifier);
+  } else {
+    throw new Error("ERROR: `identifer` is wrong datatype");
   }
 }
 
