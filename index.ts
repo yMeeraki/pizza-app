@@ -20,11 +20,11 @@ let cashInRegister = 100;
 let nextOrderId = 1;
 const orderQueue: Order[] = [];
 
-function addNewPizza(pizzaObj: Pizza) {
+function addNewPizza(pizzaObj: Pizza): void {
   menu.push(pizzaObj);
 }
 
-function placeOrder(pizzaName: string) {
+function placeOrder(pizzaName: string): Order | void{
   const selectedPizza = menu.find((pizzaObj) => pizzaObj.name === pizzaName);
   if (!selectedPizza) {
     console.error(`Please check the pizza you are ordering`);
@@ -40,7 +40,7 @@ function placeOrder(pizzaName: string) {
   return newOrder;
 }
 
-function completeOrder(orderId: number) {
+function completeOrder(orderId: number): Order | void {
   const order = orderQueue.find((order) => order.id === orderId);
   if (!order) {
     console.error(`Please check the pizza order id`);
@@ -50,7 +50,7 @@ function completeOrder(orderId: number) {
   return order;
 }
 
-function getPizzaDetail(identifier: string | number) {
+function getPizzaDetail(identifier: string | number): Pizza | void {
   if (typeof identifier === "string") {
     const pizza = menu.find(
       (pizza) => pizza.name.toLowerCase() === identifier.toLowerCase(),
